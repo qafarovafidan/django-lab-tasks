@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.full_name }} — Tələbə məlumatı{% endblock %}
+
+{% block content %}
+<h1>{{ student.full_name }}</h1>
+<p><strong>Fakültə:</strong> {{ student.faculty.name }} ({{ student.faculty.code }})</p>
+<p><strong>GPA:</strong> {{ student.gpa }}</p>
+
+<h2>Qeydiyyatda olduğu fənlər</h2>
+<ul>
+    {% for c in student.courses.all %}
+        <li>{{ c.title }} ({{ c.credits }} kredit)</li>
+    {% empty %}
+        <li>Fənn seçilməyib.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'academics:student_list' %}">← Bütün tələbələrə qayıt</a></p>
+{% endblock %}
