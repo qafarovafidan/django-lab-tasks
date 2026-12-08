@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Yeni tələbə əlavə et — University Portal{% endblock %}
+
+{% block content %}
+<h1>Yeni tələbə əlavə et</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Yadda saxla</button>
+</form>
+
+<p><a href="{% url 'academics:student_list' %}">← Tələbələr siyahısına qayıt</a></p>
+{% endblock %}

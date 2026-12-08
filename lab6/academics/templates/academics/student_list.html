@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Tələbələr — University Portal{% endblock %}
+
+{% block content %}
+<h1>Tələbələr</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Fakültə</th>
+            <th>GPA</th>
+            <th>Fənlər</th>
+            <th>Ətraflı</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.full_name }}</td>
+            <td>{{ s.faculty.name }}</td>
+            <td>{{ s.gpa }}</td>
+            <td>
+                {% for c in s.courses.all %}
+                    {{ c.title }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    —
+                {% endfor %}
+            </td>
+            <td><a href="{% url 'academics:student_detail' s.pk %}">Bax</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Tələbə tapılmadı.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
