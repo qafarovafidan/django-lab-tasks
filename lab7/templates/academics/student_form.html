@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == "update" %}Tələbəni redaktə et{% else %}Yeni tələbə əlavə et{% endif %} — University Portal{% endblock %}
+
+{% block content %}
+<h1>{% if mode == "update" %}Tələbəni redaktə et: {{ student.full_name }}{% else %}Yeni tələbə əlavə et{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Yadda saxla</button>
+</form>
+
+<p><a href="{% url 'academics:student_list' %}">← Tələbələr siyahısına qayıt</a></p>
+{% endblock %}

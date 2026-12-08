@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Tələbəni sil — University Portal{% endblock %}
+
+{% block content %}
+<h1>Tələbəni silmək istəyirsiniz?</h1>
+
+<p><strong>Ad Soyad:</strong> {{ student.full_name }}</p>
+<p><strong>Fakültə:</strong> {{ student.faculty.name }}</p>
+<p><strong>GPA:</strong> {{ student.gpa }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Bəli, sil</button>
+    <a href="{% url 'academics:student_detail' student.pk %}">İmtina et</a>
+</form>
+{% endblock %}
