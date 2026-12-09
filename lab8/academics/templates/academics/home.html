@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Ana səhifə — University Portal{% endblock %}
+
+{% block content %}
+<h1>University Portal</h1>
+<p>Fakültələr, fənlər və tələbələr üzrə akademik idarəetmə paneli.</p>
+
+<div class="stats">
+    <div class="card">
+        <strong>Fakültələr:</strong> {{ faculty_count }}
+    </div>
+    <div class="card">
+        <strong>Fənlər:</strong> {{ course_count }}
+    </div>
+    <div class="card">
+        <strong>Tələbələr:</strong> {{ student_count }}
+    </div>
+</div>
+
+<h2>Fakültələr üzrə icmal</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Fakültə</th>
+            <th>Kod</th>
+            <th>Fənn sayı</th>
+            <th>Tələbə sayı</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for faculty in faculties %}
+        <tr>
+            <td>{{ faculty.name }}</td>
+            <td>{{ faculty.code }}</td>
+            <td>{{ faculty.course_total }}</td>
+            <td>{{ faculty.student_total }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Hələ fakültə əlavə edilməyib.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

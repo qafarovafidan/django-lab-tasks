@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Daxil ol — University Portal{% endblock %}
+
+{% block content %}
+<h1>Daxil ol</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Daxil ol</button>
+</form>
+
+<p>Hesabınız yoxdur? <a href="{% url 'academics:register' %}">Qeydiyyatdan keçin</a></p>
+{% endblock %}
